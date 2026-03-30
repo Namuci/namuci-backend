@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: studyx-ai-backend
+    env: python
+    region: oregon
+    plan: standard
+    
+    # Build command
+    buildCommand: pip install -r requirements.txt
+    
+    # Start command
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    
+    # Environment variables
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PORT
+        value: 8000
+      - key: NVIDIA_API_KEY
+        scope: secret
+      - key: CORS_ORIGINS
+        value: "*"
+    
+    # Health check
+    healthCheckPath: /health
+    
+    # Auto-deploy from git
+    autoDeploy: true
+    
+    # Build cache
+    buildCache: enabled_for_monorepo
